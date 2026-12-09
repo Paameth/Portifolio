@@ -190,3 +190,56 @@ footer { border-top: 1px solid var(--hairline); padding: 56px 24px 64px; margin-
 /* ---------- Apparition au défilement ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.visible { opacity: 1; transform: none; }
+
+/* =========================================================
+   Animations JS
+   ========================================================= */
+
+/* Barre de progression de lecture */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; z-index: 100; height: 2px; width: 100%;
+  background: linear-gradient(90deg, var(--amber), var(--teal));
+  transform-origin: 0 50%; transform: scaleX(0);
+  box-shadow: 0 0 10px rgba(234, 176, 74, 0.6);
+}
+
+/* Halo lumineux qui suit la souris */
+.spotlight {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(480px circle at var(--mx, -999px) var(--my, -999px), rgba(234, 176, 74, 0.07), transparent 60%);
+}
+header.site, main, footer, .to-top { position: relative; z-index: 1; }
+header.site { position: sticky; z-index: 50; }
+.to-top { position: fixed; z-index: 60; }
+
+/* Mot qui s'écrit dans le titre */
+.typed { color: var(--amber); }
+.typed::after {
+  content: ""; display: inline-block; width: 3px; height: 0.9em; margin-left: 4px;
+  background: var(--amber); vertical-align: -0.08em; animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Titre du hero qui apparaît mot par mot */
+.word { display: inline-block; opacity: 0; transform: translateY(0.4em); filter: blur(6px);
+  transition: opacity .6s ease, transform .6s ease, filter .6s ease; }
+.word.in { opacity: 1; transform: none; filter: none; }
+
+/* Apparition en cascade (étiquettes, chiffres-clés, listes) */
+.stagger > * { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+.stagger.visible > * { opacity: 1; transform: none; }
+
+/* Inclinaison 3D des captures */
+.shot-frame { transition: transform .2s ease, box-shadow .3s ease, border-color .2s ease; transform-style: preserve-3d; will-change: transform; }
+.shot-frame.tilting { border-color: var(--accent, var(--amber)); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+
+/* Boutons « magnétiques » */
+.btn.magnetic, .to-top.magnetic { transition: transform .2s ease, border-color .15s ease, background .15s ease, box-shadow .2s ease; }
+
+/* Soulignement animé du menu */
+.navlinks a { position: relative; }
+.navlinks a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
+  background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+}
+.navlinks a:hover::after, .navlinks a.active::after { transform: scaleX(1); }
