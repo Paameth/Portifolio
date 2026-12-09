@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Votre Nom — Portfolio</title>
+  <meta name="description" content="Portfolio de Votre Nom, développeur web." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ========== NAVIGATION ========== -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#accueil" class="nav__logo">VN<span>.</span></a>
+      <button class="nav__toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links">
+        <a href="#apropos">À propos</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== ACCUEIL ========== -->
+    <section id="accueil" class="hero">
+      <div class="container hero__inner">
+        <p class="hero__hello">Bonjour, je suis</p>
+        <h1 class="hero__name">Votre Nom</h1>
+        <h2 class="hero__role">Développeur <span class="accent">Web</span></h2>
+        <p class="hero__text">
+          Je conçois et développe des sites et applications web modernes, rapides et accessibles.
+          Remplacez ce texte par une courte phrase qui vous présente.
+        </p>
+        <div class="hero__actions">
+          <a href="#projets" class="btn">Voir mes projets</a>
+          <a href="cv.pdf" class="btn btn--ghost" download>Télécharger mon CV</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== À PROPOS ========== -->
+    <section id="apropos" class="section">
+      <div class="container about">
+        <div class="about__photo">
+          <!-- Remplacez par votre photo : <img src="images/photo.jpg" alt="Votre Nom"> -->
+          <div class="about__placeholder">VN</div>
+        </div>
+        <div>
+          <h2 class="section__title">À propos de moi</h2>
+          <p>
+            Présentez-vous ici : votre parcours, votre formation, ce qui vous passionne
+            et le type de projets ou de poste que vous recherchez.
+          </p>
+          <p>
+            Ajoutez un deuxième paragraphe si besoin : vos centres d'intérêt, vos valeurs,
+            ou ce que vous apprenez en ce moment.
+          </p>
+          <ul class="about__facts">
+            <li><strong>📍</strong> Votre ville, Pays</li>
+            <li><strong>🎓</strong> Votre formation</li>
+            <li><strong>💼</strong> Disponible pour un stage / emploi</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COMPÉTENCES ========== -->
+    <section id="competences" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Compétences</h2>
+        <div class="skills">
+          <div class="skill-card">
+            <h3>Front-end</h3>
+            <ul class="tags">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3>Back-end</h3>
+            <ul class="tags">
+              <li>Node.js</li><li>Python</li><li>SQL</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3>Outils</h3>
+            <ul class="tags">
+              <li>Git</li><li>GitHub</li><li>VS Code</li><li>Figma</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJETS ========== -->
+    <section id="projets" class="section">
+      <div class="container">
+        <h2 class="section__title">Projets</h2>
+        <div class="projects">
+          <article class="project">
+            <div class="project__thumb">🛒</div>
+            <div class="project__body">
+              <h3>Projet 1 — Boutique en ligne</h3>
+              <p>Courte description du projet : le problème, ce que vous avez fait, le résultat.</p>
+              <ul class="tags tags--small"><li>HTML</li><li>CSS</li><li>JS</li></ul>
+              <div class="project__links">
+                <a href="https://github.com/" target="_blank" rel="noopener">Code</a>
+                <a href="#" target="_blank" rel="noopener">Démo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project__thumb">📊</div>
+            <div class="project__body">
+              <h3>Projet 2 — Tableau de bord</h3>
+              <p>Courte description du projet : le problème, ce que vous avez fait, le résultat.</p>
+              <ul class="tags tags--small"><li>React</li><li>API</li></ul>
+              <div class="project__links">
+                <a href="https://github.com/" target="_blank" rel="noopener">Code</a>
+                <a href="#" target="_blank" rel="noopener">Démo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project__thumb">📱</div>
+            <div class="project__body">
+              <h3>Projet 3 — Application mobile</h3>
+              <p>Courte description du projet : le problème, ce que vous avez fait, le résultat.</p>
+              <ul class="tags tags--small"><li>Python</li><li>SQL</li></ul>
+              <div class="project__links">
+                <a href="https://github.com/" target="_blank" rel="noopener">Code</a>
+                <a href="#" target="_blank" rel="noopener">Démo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="section section--alt">
+      <div class="container contact">
+        <h2 class="section__title">Me contacter</h2>
+        <p>Un projet, une opportunité ou simplement une question ? Écrivez-moi.</p>
+        <a href="mailto:votre.email@exemple.com" class="btn">votre.email@exemple.com</a>
+        <div class="socials">
+          <a href="https://github.com/VOTRE-PSEUDO" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/VOTRE-PROFIL" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> Votre Nom — Fait avec ❤️ et hébergé sur GitHub Pages</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
