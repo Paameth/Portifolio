@@ -243,3 +243,105 @@ header.site { position: sticky; z-index: 50; }
   background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
 }
 .navlinks a:hover::after, .navlinks a.active::after { transform: scaleX(1); }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+/* Bouton menu (hamburger) — caché sur grand écran */
+.nav-toggle {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 42px; height: 42px; padding: 0 9px; margin-right: -9px;
+  background: none; border: 0; cursor: pointer; color: var(--text);
+}
+.nav-toggle span { display: block; height: 2px; width: 100%; background: currentColor; border-radius: 2px; transition: transform .3s ease, opacity .2s ease; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Empêche tout débordement horizontal */
+body { overflow-x: clip; }   /* "clip" garde le menu collant (sticky) fonctionnel */
+h1, h2, h3, p, li { overflow-wrap: break-word; }
+
+/* ---------- Tablette (≤ 900px) ---------- */
+@media (max-width: 900px) {
+  .nav-toggle { display: flex; }
+  .navlinks {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 8px 24px 20px;
+    background: rgba(17, 21, 27, 0.97); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hairline);
+    font-size: 1rem; overflow: visible;
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .25s ease, transform .25s ease, visibility .25s;
+  }
+  .navlinks.open { opacity: 1; visibility: visible; transform: none; }
+  .navlinks a { padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+  .navlinks a:last-child { border-bottom: none; }
+  .navlinks a::after { display: none; }
+  .navlinks a.active { color: var(--amber); }
+
+  .about-grid { gap: 32px; }
+}
+
+/* ---------- Mobile (≤ 640px) ---------- */
+@media (max-width: 640px) {
+  html { scroll-padding-top: 60px; }
+  .navrow { padding: 10px 20px; }
+
+  section { padding: 48px 20px; }
+  .hero { padding: 48px 20px 24px; }
+  h1 { font-size: clamp(2rem, 9vw, 2.4rem); }
+  h1 br { display: none; }               /* le titre se réorganise librement */
+  .lede { font-size: 1.05rem; margin-bottom: 28px; }
+  .availability { align-items: flex-start; }
+  .availability .open-dot { margin-top: 7px; }
+
+  /* Boutons pleine largeur, faciles à toucher */
+  .cta-row, .contact-row { flex-direction: column; gap: 10px; margin-bottom: 40px; }
+  .cta-row .btn, .contact-row .btn { width: 100%; text-align: center; padding: 14px 20px; }
+  .contact-row .btn.primary { font-size: 0.88rem; overflow-wrap: anywhere; }
+
+  /* Chiffres-clés du hero en grille 2 × 2 */
+  .proof-strip { grid-template-columns: repeat(2, 1fr); }
+  .proof { padding: 20px 12px 20px 0; border-bottom: 1px solid var(--hairline); }
+  .proof:nth-child(odd) { border-right: 1px solid var(--hairline); }
+  .proof:nth-child(even) { padding-left: 16px; padding-right: 0; }
+  .proof-num { font-size: 1.7rem; }
+  .proof-desc { font-size: 0.82rem; }
+
+  .about-grid { padding: 48px 20px; }
+
+  /* Projets */
+  .project { margin-top: 32px; }
+  .project-inner { padding: 40px 20px; }
+  .project-problem { font-size: 1rem; margin-bottom: 26px; }
+  .kpi { padding: 16px 14px; }
+  .kpi-num { font-size: 1.25rem; }
+  .kpi-label { font-size: 0.78rem; }
+  .shot-grid { gap: 18px; margin-bottom: 28px; }
+  .project-footer { flex-direction: column; align-items: flex-start; }
+
+  .chip { font-size: 0.8rem; padding: 5px 10px; }
+
+  footer { padding: 48px 20px 88px; margin-top: 32px; }
+
+  /* Bouton « Haut » compact (icône seule) */
+  .to-top { right: 16px; bottom: 16px; padding: 12px; font-size: 0; gap: 0; }
+  .to-top svg { width: 18px; height: 18px; }
+}
+
+/* ---------- Très petits écrans (≤ 360px) ---------- */
+@media (max-width: 360px) {
+  .wordmark { font-size: 0.95rem; }
+  .proof-strip { grid-template-columns: 1fr; }
+  .proof, .proof:nth-child(even) { padding: 18px 0; border-right: none; }
+  .kpi-row { grid-template-columns: 1fr; }
+}
+
+/* Bande de chiffres en 2 × 2 (tablette) */
+@media (min-width: 720px) and (max-width: 999px) {
+  .proof:nth-child(odd) { padding-left: 0; border-right: 1px solid var(--hairline); }
+  .proof:nth-child(even) { border-right: none; }
+  .proof:nth-child(-n+2) { border-bottom: 1px solid var(--hairline); }
+}

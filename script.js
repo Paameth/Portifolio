@@ -18,6 +18,22 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+// ---------- Menu mobile (hamburger) ----------
+const navToggle = document.querySelector(".nav-toggle");
+const menu = document.getElementById("menu");
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", open);
+  navToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+}
+navToggle.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("click", (e) => {
+  if (menu.classList.contains("open") && !e.target.closest("header.site")) setMenu(false);
+});
+document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+window.addEventListener("resize", () => window.innerWidth > 900 && setMenu(false));
+
 // ---------- 2. Lien du menu actif ----------
 const navLinks = [...document.querySelectorAll(".navlinks a")];
 const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
